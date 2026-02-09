@@ -45,4 +45,11 @@ Modern konferans konuşmalarını listeleyen, arama/filtreleme/pagination yapan;
 
 ```bash
 npm install
+-> docker container başlat
+docker compose up -d
+-> .env dosyası oluştur 
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/conference"
+npx prisma generate
+npx prisma migrate dev --name init
+npm run db:seed // örnek talk oluşturma 
 npm run dev
