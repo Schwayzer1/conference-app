@@ -24,10 +24,10 @@ export async function getTalks(filters: TalkFilters) {
     pageSize = 6,
   } = filters;
 
-
+// prisma filtreleme için where nesnesi oluşturuyoruz
 const where: Prisma.TalkWhereInput = {};
 
- 
+// Eğer q parametresi varsa, title, description, speaker ve conference alanlarında arama yapıyoruz büyülük/küçük harf duyarsız olarak
   if (q) {
     where.OR = [
       { title: { contains: q, mode: "insensitive" } },
@@ -42,7 +42,7 @@ const where: Prisma.TalkWhereInput = {};
   if (conference) where.conference = conference;
   if (speaker) where.speaker = speaker;
 
- 
+// Eğer tag parametresi varsa, where nesnesine tags alanında has(array) koşulu ekliyoruz 
   if (tag) where.tags = { has: tag };
 
   const [items, total] = await Promise.all([
@@ -67,6 +67,7 @@ const where: Prisma.TalkWhereInput = {};
 }
 
 export async function getFilterOptions() {
+  // tüm konuşmaları çekmiyoruz, sadece filtreleme için gerekli alanları seçiyoruz
   const talks = await prisma.talk.findMany({
     select: {
       year: true,
@@ -76,6 +77,7 @@ export async function getFilterOptions() {
     },
   });
 
+  // filtreleme seçenekleri için yıllar, konferanslar, konuşmacılar ve etiketler oluşturuyoruz
   const years = Array.from(new Set(talks.map((t) => t.year))).sort(
     (a, b) => b - a
   );
@@ -87,7 +89,7 @@ export async function getFilterOptions() {
   const speakers = Array.from(
     new Set(talks.map((t) => t.speaker))
   ).sort();
-
+// flat map ile tüm konuşmaların etiketlerini tek bir array'e alıyoruz ve aynun etiketlerden sadece bir tane kalacak şekilde set'e çevirip tekrar array'e çeviriyoruz
   const tags = Array.from(
     new Set(talks.flatMap((t) => t.tags))
   ).sort();
@@ -95,6 +97,7 @@ export async function getFilterOptions() {
   return { years, conferences, speakers, tags };
 }
 
+// detay sayfasında konuşma bilgilerini çekmek için id'ye göre get işlemi yapıyoruz
 export async function getTalkById(id: string) {
   return prisma.talk.findUnique({
     where: { id },

@@ -36,7 +36,8 @@ export default async function TalkDetailPage({
           <Link href={returnTo}>← Back to list</Link>
         </Button>
       </div>
-
+      
+       {/* detay sayfasını suspense ile sarmalıyoruz, böylece talk detayları yüklenene kadar skeleton gösteriyoruz */}
       <Suspense fallback={<DetailSkeleton />}>
         <TalkDetailCard id={id} />
       </Suspense>

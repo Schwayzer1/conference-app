@@ -9,7 +9,8 @@ export const prisma =
   new PrismaClient({
     log: ["error", "warn"],
   });
-
+  
+// development ortamında global bir prisma client kullanarak hot reload sırasında yeni client oluşturulmasını engelliyoruz
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }

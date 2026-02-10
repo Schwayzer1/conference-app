@@ -8,6 +8,7 @@ import Link from "next/link";
 
 type SP = Record<string, string | string[] | undefined>;
 
+// searchParams'ten gelen değerler string veya string[] olabileceği için yardımcı bir fonksiyonla tek bir string değere indiriyoruz, eğer array ise ilk elemanı alıyoruz 
 function pick(sp: SP, key: string) {
   const v = sp[key];
   return Array.isArray(v) ? v[0] : v;
@@ -27,6 +28,7 @@ export default async function TalksPage({
   const tag = pick(sp, "tag") ?? "";
   const page = Number(pick(sp, "page") ?? "1") || 1;
 
+  // talks ve filtreleme seçeneklerini paralel olarak talkları çekiyoruz
   const talksPromise = getTalks({
     q: q || undefined,
     year: year ? Number(year) : undefined,
